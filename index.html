@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Events Calendar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <h1>User Calendar App</h1>
+
+  <form id="userForm">
+    <label>Name:</label>
+    <input type="text" id="name" required><br>
+
+    <label>Date of Birth:</label>
+    <input type="date" id="dob" required><br>
+
+    <label>Anniversary:</label>
+    <input type="date" id="anniversary"><br>
+
+    <button type="submit">Add</button>
+  </form>
+
+  <h2>Saved Events</h2>
+  <div id="calendar"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
