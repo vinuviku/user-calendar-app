@@ -30,27 +30,9 @@ button {
 }
 
 #calendar {
-  margin-top: 20px;
+  margin-top: 30px;
   background: white;
-  padding: 15px;
-  border-radius: 5px;
+  padding: 10px;
+  border-radius: 8px;
   border: 1px solid #ccc;
-}
-
-.event {
-  background: #e9faff;
-  padding: 12px;
-  margin-bottom: 10px;
-  border-left: 5px solid #008cba;
-  border-radius: 4px;
-}
-
-.delete-btn {
-  background: red;
-  color: white;
-  padding: 4px 8px;
-  border: none;
-  margin-top: 5px;
-  cursor: pointer;
-  border-radius: 4px;
 }
