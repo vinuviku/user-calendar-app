@@ -1,68 +1,44 @@
-// Load events from LocalStorage when page loads
-document.addEventListener("DOMContentLoaded", loadEvents);
+const apiURL = "https://script.google.com/macros/s/AKfycbzUMYZluXddR5kusxMXD3hBc9fs1taY6XESTpY6DWixF0o4iLVCwJQC5b3DND2BEULf/exec";  // Replace with your Google Apps Script Web App URL
 
-// Handle form submit
-document.getElementById("userForm").addEventListener("submit", function (event) {
-  event.preventDefault();
+document.addEventListener("DOMContentLoaded", function () {
 
-  const name = document.getElementById("name").value;
-  const dob = document.getElementById("dob").value;
-  const anniversary = document.getElementById("anniversary").value;
+  // Initialize FullCalendar
+  const calendarEl = document.getElementById("calendar");
+  const calendar = new FullCalendar.Calendar(calendarEl, {
+    initialView: "dayGridMonth",
+    height: "600px",
+    events: apiURL,   // GET loads events from Google Sheets
 
-  const events = getStoredEvents();
-
-  // Add birthday
-  events.push({
-    type: "Birthday",
-    name: name,
-    date: dob
+    eventClick: function(info) {
+      alert(info.event.title + "\nDate: " + info.event.start.toDateString());
+    }
   });
 
-  // Add anniversary if provided
-  if (anniversary) {
-    events.push({
-      type: "Anniversary",
-      name: name,
-      date: anniversary
-    });
-  }
+  calendar.render();
 
-  localStorage.setItem("events", JSON.stringify(events));
+  // Submit event form
+  document.getElementById("userForm").addEventListener("submit", function (event) {
+    event.preventDefault();
 
-  loadEvents();  // refresh list
-  event.target.reset();  // clear form
+    const name = document.getElementById("name").value;
+    const dob = document.getElementById("dob").value;
+    const anniversary = document.getElementById("anniversary").value;
+
+    const data = { name, dob, anniversary };
+
+    fetch(apiURL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    })
+    .then(() => {
+      alert("Event Saved!");
+      calendar.refetchEvents();   // reload events from Google Sheets
+      event.target.reset();
+    })
+    .catch(err => alert("Error: " + err));
+  });
 });
-
-// Get stored events
-function getStoredEvents() {
-  const events = localStorage.getItem("events");
-  return events ? JSON.parse(events) : [];
-}
-
-// Display events
-function loadEvents() {
-  const calendar = document.getElementById("calendar");
-  calendar.innerHTML = "";
-
-  const events = getStoredEvents();
-
-  events.forEach((event, index) => {
-    const div = document.createElement("div");
-    div.classList.add("event");
-    div.innerHTML = `
-      <strong>${event.name}</strong> — ${event.type}<br>
-      Date: ${event.date}
-      <br>
-      <button class="delete-btn" onclick="deleteEvent(${index})">Delete</button>
-    `;
-    calendar.appendChild(div);
-  });
-}
-
-// Delete an event
-function deleteEvent(index) {
-  const events = getStoredEvents();
-  events.splice(index, 1);
-  localStorage.setItem("events", JSON.stringify(events));
-  loadEvents();
-}
