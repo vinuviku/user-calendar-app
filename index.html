@@ -2,10 +2,16 @@
 <html>
 <head>
   <title>User Events Calendar</title>
+
   <link rel="stylesheet" href="style.css">
+
+  <!-- FullCalendar CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css">
+
 </head>
 
 <body>
+
   <h1>User Calendar App</h1>
 
   <form id="userForm">
@@ -18,12 +24,16 @@
     <label>Anniversary:</label>
     <input type="date" id="anniversary"><br>
 
-    <button type="submit">Add</button>
+    <button type="submit">Add Event</button>
   </form>
 
-  <h2>Saved Events</h2>
+  <h2>Calendar View</h2>
   <div id="calendar"></div>
 
+  <!-- FullCalendar Script -->
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+
   <script src="script.js"></script>
+
 </body>
 </html>
